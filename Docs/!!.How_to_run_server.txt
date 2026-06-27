@@ -1,0 +1,97 @@
+Frontend :
+FOLDER:    PS D:\Downloads\New folder\MedEzee-Divyanshu\medezee-frontend> 
+COMMAND:   npm run dev
+
+
+Backend :
+FOLDER:   (.venv) PS D:\Downloads\New folder\MedEzee-Divyanshu\medezee-backend> 
+COMMAND:  python -m uvicorn main:app --reload
+
+
+tep 1 — Check Backend First (Most Important)
+
+Go to the terminal where you ran:
+
+python -m uvicorn main:app --reload
+
+Look carefully at what it shows.
+
+A correct backend start should look like:
+
+INFO:     Uvicorn running on http://127.0.0.1:8000
+INFO:     Application startup complete.
+Question for you
+
+Do you see this line?
+
+Uvicorn running on http://127.0.0.1:8000
+
+If not, copy the entire terminal output and paste it here.
+
+Step 2 — Make Sure Virtual Environment Is Active
+
+Sometimes after reopening VS Code the Python environment is not activated.
+
+Inside medezee-backend run:
+
+.venv\Scripts\activate
+
+Then run again:
+
+python -m uvicorn main:app --reload
+
+Then open:
+
+http://127.0.0.1:8000/docs
+Step 3 — Check Frontend
+
+Inside medezee-frontend run again:
+
+npm run dev
+
+You should see something like:
+
+VITE vX.X.X ready in XXX ms
+
+Local: http://localhost:5173/
+
+Open:
+
+http://localhost:5173
+Most Likely Cause
+
+Because you closed VS Code, the following probably happened:
+
+.venv deactivated
+
+backend libraries not loaded
+
+uvicorn didn't start
+
+This is very common.
+
+Quick Emergency Fix (Guaranteed)
+
+If backend still fails:
+
+Inside medezee-backend run:
+
+pip install -r requirements.txt
+
+Then run again:
+
+python -m uvicorn main:app --reload
+Important for Presentation
+
+You should run two terminals:
+
+Terminal 1 (backend)
+
+cd medezee-backend
+.venv\Scripts\activate
+python -m uvicorn main:app --reload
+
+Terminal 2 (frontend)
+
+cd medezee-frontend
+npm run dev

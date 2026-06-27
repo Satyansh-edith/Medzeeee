@@ -1,0 +1,9 @@
+You need to confirm with your friend:
+
+Feature	Who Handles It
+Medicine database	Backend
+Symptom AI	Backend
+Doctor location API	Backend
+Chatbot API	Backend
+
+Frontend should only call APIs, not AI models directly.

@@ -1,0 +1,14 @@
+⚠️ Important Backend Observations
+1️⃣ API Keys Hardcoded (Security issue)
+
+Your friend hardcoded:
+
+Gemini API key
+
+AQI API key
+
+Example:
+
+AIzaSyA8DDtE...
+
+This is bad practice. Should be stored in .env.

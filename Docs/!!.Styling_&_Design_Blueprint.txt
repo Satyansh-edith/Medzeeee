@@ -1,0 +1,380 @@
+Below is a first version of the MedEzee design blueprint based on your requirements:
+
+Premium
+
+Minimalistic
+
+Decluttered
+
+Apple / Google inspired
+
+AI health platform
+
+Dark modern aesthetic
+
+Review it carefully and suggest changes before we implement anything.
+
+1. Core Design Philosophy
+
+MedEzee should feel like a modern AI product, not a hospital website.
+
+So the design direction will be:
+
+Minimal + Premium + Calm
+
+Inspired by:
+
+Apple product pages
+
+Google AI Studio
+
+Stripe dashboard
+
+Linear.app
+
+Key principles:
+
+Principle	Meaning
+Minimal	Remove unnecessary UI
+Focused	Content in center
+Calm	Soft contrast, not flashy
+Structured	Clear information hierarchy
+Elegant	Smooth spacing & cards
+2. Color Scheme
+
+We will use a dark premium theme.
+
+Background
+
+Primary background:
+
+#0B0F14
+
+Very dark blue-black.
+
+Secondary background:
+
+#111827
+
+Used for cards.
+
+Text Colors
+
+Primary text:
+
+#F9FAFB
+
+Secondary text:
+
+#9CA3AF
+
+Muted text:
+
+#6B7280
+Accent Colors
+
+We will use 2 main accent colors only.
+
+Primary accent (AI theme):
+
+#6366F1
+Indigo
+
+Secondary accent:
+
+#38BDF8
+Soft blue
+
+For warnings / hazards:
+
+#F97316
+Orange
+Example Visual Balance
+
+Dark background
+⬇
+Soft card
+⬇
+Accent button
+
+This is exactly how Apple + Stripe UIs work.
+
+3. Typography
+
+Font style should be clean and modern.
+
+We will use:
+
+Inter
+
+Fallback:
+
+system-ui
+
+Hierarchy:
+
+Element	Style
+Hero title	text-5xl
+Section title	text-3xl
+Card title	text-lg
+Body text	text-base
+Meta text	text-sm
+4. Layout System
+
+Every page will follow this structure:
+
+Navbar
+↓
+Page container
+↓
+Content sections
+↓
+Footer (optional)
+
+Page container width:
+
+max-w-5xl
+mx-auto
+px-6
+
+This keeps everything centered like Apple pages.
+
+5. Spacing System
+
+Consistent spacing is critical.
+
+We will standardize spacing:
+
+Use	Class
+Section spacing	py-16
+Block spacing	space-y-8
+Card padding	p-6
+Input spacing	gap-4
+
+This avoids messy layouts.
+
+6. Card Design
+
+Cards will be used everywhere:
+
+symptom results
+
+doctor recommendations
+
+hazard alerts
+
+AI chat messages
+
+Card style:
+
+bg-white/5
+backdrop-blur
+border border-white/10
+rounded-xl
+shadow-lg
+
+Hover effect:
+
+hover:border-indigo-400
+hover:shadow-xl
+
+This creates glass-like premium cards.
+
+7. Button Style
+
+Primary button:
+
+bg-indigo-500
+hover:bg-indigo-600
+text-white
+rounded-lg
+px-6 py-3
+font-medium
+
+Secondary button:
+
+border border-gray-600
+hover:border-indigo-400
+rounded-lg
+px-6 py-3
+
+Buttons must feel solid and tactile.
+
+8. Input Fields
+
+Inputs should look modern.
+
+Style:
+
+bg-gray-900
+border border-gray-700
+rounded-lg
+px-4 py-3
+focus:ring-2
+focus:ring-indigo-500
+
+This creates a soft glow when typing.
+
+9. Navigation Bar
+
+Navbar style:
+
+Structure:
+
+MedEzee logo        Home  Medicine  Symptoms  Hazards
+
+Design:
+
+sticky
+backdrop-blur
+border-b border-white/10
+
+Height:
+
+h-16
+10. Result Display System
+
+AI responses will never be raw paragraphs.
+
+We will break them into sections:
+
+Example for symptoms:
+
+Specialist Recommendation
+↓
+Doctor Cards
+↓
+Medical Advice
+
+Each section will be a card.
+
+11. Doctor Cards
+
+Instead of:
+
+1. Dr Raja Dhar
+2. Dr X
+3. Dr Y
+
+We display:
+
+┌──────────────────────┐
+Dr Raja Dhar
+Pulmonologist
+CMRI Hospital
+└──────────────────────┘
+
+Grid layout:
+
+grid md:grid-cols-2 gap-4
+
+Much more modern.
+
+12. Hazard Page Design
+
+Hazard page will use alert cards.
+
+Example:
+
+┌ Air Quality ───────────────┐
+AQI 89 – Moderate
+Advice: reduce outdoor activity
+└────────────────────────────┘
+
+Color coded:
+
+Type	Color
+Air hazard	blue
+Water hazard	orange
+13. AI Chat Page
+
+Chat UI like ChatGPT:
+
+Layout:
+
+Chat messages
+↓
+Input bar
+
+User messages:
+
+bg-indigo-500
+rounded-lg
+
+AI messages:
+
+bg-gray-800
+rounded-lg
+14. Icons
+
+We will use lucide-react icons.
+
+Examples:
+
+Feature	Icon
+Medicine	pill
+Symptoms	activity
+Hazard	alert-triangle
+AI Chat	bot
+
+Icons make UI feel modern instantly.
+
+15. Animations
+
+Subtle animations only.
+
+Examples:
+
+hover:scale-[1.02]
+transition-all duration-200
+
+This creates premium smoothness.
+
+16. Page Structure Plan
+
+Home page:
+
+Hero section
+↓
+Feature cards
+↓
+Quick actions
+
+Medicine page:
+
+Search bar
+↓
+Medicine result card
+
+Symptoms page:
+
+Input section
+↓
+Recommendation cards
+↓
+Doctor cards
+
+Hazard page:
+
+City input
+↓
+Air hazard card
+↓
+Water hazard card
+
+AI Chat page:
+
+Chat interface
+17. Final Visual Style Summary
+
+MedEzee UI will feel like:
+
+Apple simplicity
++
+Google AI clarity
++
+Stripe card design
+
+Result:
+
+Modern AI health platform UI

@@ -1,0 +1,322 @@
+MedEzee Design Blueprint (Final)
+1. Overall Design Personality
+
+The interface should communicate:
+
+Trust • Calm • Clarity • Precision
+
+Not:
+
+flashy startup
+
+neon AI dashboard
+
+cluttered hospital portal
+
+The feeling should be similar to:
+
+Apple Health
+
+Apple Fitness
+
+Apple Wallet
+
+Apple Settings
+
+Key characteristics:
+
+Trait	Implementation
+Minimal	Few UI elements
+Calm	Soft colors
+Readable	Large spacing
+Structured	Card grouping
+Premium	Subtle shadows
+2. Color System
+
+Because it is medical, we avoid too many colors.
+
+Primary Medical Color
+#2563EB
+Medical Blue
+
+Used for:
+
+primary buttons
+
+focus rings
+
+key highlights
+
+Secondary Medical Accent
+#14B8A6
+Teal
+
+Used for:
+
+AI analysis
+
+symptom results
+
+secondary highlights
+
+Alert / Hazard Color
+#F97316
+
+Used only for:
+
+hazard warnings
+
+important alerts
+
+3. Background Colors (Dark Mode)
+
+Main background:
+
+#0B1220
+
+Page sections:
+
+#0F172A
+
+Cards:
+
+#111827
+
+Borders:
+
+#1F2937
+4. Typography
+
+Font:
+
+Inter
+
+Apple-like hierarchy:
+
+Element	Style
+Hero	text-5xl font-semibold
+Section title	text-3xl
+Card title	text-lg font-medium
+Body text	text-base
+Secondary text	text-sm
+
+Spacing between lines:
+
+leading-relaxed
+5. Layout System
+
+All pages will use the same container:
+
+max-w-5xl
+mx-auto
+px-6
+
+This keeps the site:
+
+centered
+
+readable
+
+uncluttered
+
+6. Card System
+
+Cards are the core UI element.
+
+Card style:
+
+bg-gray-900
+border border-gray-800
+rounded-xl
+p-6
+shadow-sm
+
+Hover (subtle):
+
+hover:border-blue-500
+transition
+
+Cards are used for:
+
+symptom results
+
+doctor recommendations
+
+hazard alerts
+
+medicine information
+
+7. Input Field Design
+
+Apple-style inputs:
+
+bg-gray-900
+border border-gray-700
+rounded-lg
+px-4 py-3
+focus:ring-2
+focus:ring-blue-500
+outline-none
+
+Inputs should look:
+
+calm
+
+soft
+
+non-aggressive
+
+8. Button Design
+
+Primary button:
+
+bg-blue-600
+hover:bg-blue-700
+text-white
+rounded-lg
+px-6 py-3
+font-medium
+
+Secondary button:
+
+border border-gray-700
+hover:border-blue-500
+rounded-lg
+px-6 py-3
+9. Navigation Bar
+
+Navbar style:
+
+sticky top-0
+bg-black/30
+backdrop-blur
+border-b border-gray-800
+
+Left:
+
+MedEzee
+
+Right:
+
+Home
+Medicine
+Symptoms
+Hazards
+
+Minimal spacing:
+
+gap-8
+10. Symptom Page Structure
+
+The AI result must be structured visually.
+
+Page layout:
+
+Symptom Input Section
+↓
+Specialist Recommendation Card
+↓
+Doctor Recommendation Grid
+↓
+Medical Advice Card
+11. Doctor Cards
+
+Doctor list should become cards.
+
+Example:
+
+┌─────────────────────────┐
+Dr Raja Dhar
+Pulmonologist
+CMRI Hospital
+Kolkata
+└─────────────────────────┘
+
+Grid:
+
+grid md:grid-cols-2 gap-4
+12. Hazard Page Layout
+
+Hazards should feel like medical alerts.
+
+Example:
+
+┌ Air Quality ───────────┐
+AQI 77 – Moderate
+Advice: avoid outdoor exercise
+└────────────────────────┘
+
+Card color accent:
+
+Air hazard:
+
+border-blue-500
+
+Water hazard:
+
+border-teal-500
+
+Danger:
+
+border-orange-500
+13. Medicine Page Layout
+
+Layout:
+
+Search input
+↓
+Medicine Result Card
+↓
+Generic Alternative Card
+
+Example:
+
+Crocin
+↓
+Generic: Paracetamol
+14. Spacing System
+
+Standard spacing:
+
+Sections:
+
+py-12
+
+Blocks:
+
+space-y-8
+
+Cards:
+
+p-6
+15. Icons
+
+Use lucide-react icons.
+
+Examples:
+
+Feature	Icon
+Medicine	pill
+Symptoms	activity
+Hazard	alert-triangle
+
+Icons add instant polish.
+
+16. Animations
+
+Minimal Apple-style animation:
+
+transition-all duration-200
+hover:scale-[1.02]
+
+Very subtle.
+
+17. Page Implementation Order
+
+We will style pages in this order:
+
+1️⃣ Symptoms Page (most important)
+2️⃣ Medicine Finder
+3️⃣ Hazard Detection
+4️⃣ Navbar refinement
+5️⃣ Home page feature cards

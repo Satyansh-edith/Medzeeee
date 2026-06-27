@@ -1,0 +1,173 @@
+I analyzed the backend ZIP you uploaded. I now understand how the backend works and what frontend you must build. Below is a clear breakdown of the system and how your React frontend should interact with it.
+
+🧠 Backend Architecture (What Your Friend Built)
+
+Your friend built a FastAPI backend with 4 main modules:
+
+Module	Purpose
+Authentication	user signup + login + JWT
+Generic Medicine Finder	brand → generic medicine
+AI Hazard Detection	air/water hazard using AQI
+AI Doctor Chat	symptoms → doctor recommendation
+
+Database used:
+
+SQLite
+
+ORM: SQLAlchemy
+
+User table fields:
+
+Field	Type
+username	string
+password	string
+user_id	string
+phone_no	string
+email	string
+address	string
+age	integer
+date_of_birth	date
+current_location	string
+🔐 Authentication APIs
+Create User
+
+Endpoint
+
+POST /create/user
+
+Request body
+
+{
+  "username": "divyanshu",
+  "password": "123456"
+}
+
+Response
+
+User Created.
+Login
+
+Endpoint
+
+POST /token
+
+Form data (not JSON)
+
+username=divyanshu
+password=123456
+
+Response
+
+{
+  "access_token": "JWT_TOKEN",
+  "token_type": "bearer"
+}
+Get User Profile
+
+Endpoint
+
+GET /userInfo/{token}
+
+Response
+
+{
+  "username": "divyanshu"
+}
+💊 Generic Medicine Feature
+
+Endpoint
+
+GET /genericMedicines/{med}
+
+Example
+
+/genericMedicines/crocin
+
+Response
+
+{
+  "generic": "Acetaminophen"
+}
+
+Backend uses
+
+RxNorm API (US government medicine database)
+
+🌍 Hazard Detection (AQI)
+
+Endpoint
+
+GET /hazard/{city}
+
+Example
+
+/hazard/delhi
+
+Backend workflow:
+
+AQI API → Gemini AI → health hazard prediction
+
+Response
+
+{
+  "response": "Air hazard: ... Water hazard: ..."
+}
+🤖 AI Symptom → Doctor Recommendation
+
+Endpoint
+
+GET /chat/{city}&{symptoms}
+
+Example
+
+/chat/delhi&fever,cough
+
+Backend sends prompt to Gemini AI.
+
+Response
+
+{
+ "response": "Consult a general physician..."
+}
+⚠️ Important Backend Observations
+1️⃣ API Keys Hardcoded (Security issue)
+
+Your friend hardcoded:
+
+Gemini API key
+
+AQI API key
+
+Example:
+
+AIzaSyA8DDtE...
+
+This is bad practice. Should be stored in .env.
+
+2️⃣ Doctor Location
+
+Currently NOT implemented properly.
+
+Gemini is asked to "suggest doctors nearby".
+
+This is not reliable.
+
+You should ideally use:
+
+Google Places API
+
+OpenStreetMap
+
+Foursquare Places API
+
+3️⃣ Token Handling
+
+Token is passed as URL parameter:
+
+/userInfo/{token}
+
+Better practice:
+
+Authorization: Bearer TOKEN
+
+But for hackathon this is acceptable.

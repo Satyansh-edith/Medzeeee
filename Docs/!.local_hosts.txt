@@ -1,0 +1,17 @@
+Where We Are Now
+
+Your project structure is now correct:
+
+MedEzee-Divyanshu
+│
+├── medezee-frontend   (React app)
+├── medezee-backend    (FastAPI backend)
+└── .venv              (Python environment)
+
+Frontend runs on something like:
+
+http://localhost:5173
+
+Backend runs on:
+
+http://127.0.0.1:8000

@@ -1,0 +1,227 @@
+Part 1 — Clean the Project Before Pushing
+
+Your project structure should look like this:
+
+MedEzee-Divyanshu
+│
+├── medezee-frontend
+│   ├── src
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── vite.config.js
+│
+├── medezee-backend
+│   ├── main.py
+│   ├── database.py
+│   ├── models.py
+│   ├── auth.py
+│
+└── .venv   ❌ (should NOT be pushed)
+VERY IMPORTANT — Do NOT Push These
+
+These folders must not go to GitHub:
+
+node_modules
+.venv
+env
+__pycache__
+
+They are huge and machine-specific.
+
+Instead we push dependency lists so others can install them.
+
+Step 1 — Create .gitignore
+
+In the root folder:
+
+MedEzee-Divyanshu
+
+Create a file called:
+
+.gitignore
+
+Paste this inside:
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+env/
+
+# Node
+node_modules/
+
+# Environment variables
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Vite build
+dist/
+
+Save it.
+
+Step 2 — Create Backend Dependency File
+
+Inside:
+
+medezee-backend
+
+Run:
+
+pip freeze > requirements.txt
+
+This creates:
+
+requirements.txt
+
+Example:
+
+fastapi
+uvicorn
+sqlalchemy
+passlib
+python-jose
+google-genai
+pwdlib
+argon2-cffi
+
+Now your teammates can install everything with one command.
+
+Step 3 — Check Frontend Dependencies
+
+Your frontend already has:
+
+package.json
+
+This automatically lists:
+
+react
+react-router-dom
+axios
+tailwindcss
+vite
+
+So no extra step needed.
+
+Part 2 — Push to GitHub
+Step 1
+
+Go to GitHub and create a repo:
+
+medezee
+
+Do not initialize with README.
+
+Step 2
+
+Inside the project root run:
+
+git init
+Step 3
+
+Add files
+
+git add .
+Step 4
+
+Commit
+
+git commit -m "Initial commit - MedEzee AI health platform"
+Step 5
+
+Add GitHub remote
+
+Example:
+
+https://github.com/yourname/medezee.git
+
+Run:
+
+git remote add origin https://github.com/yourname/medezee.git
+Step 6
+
+Push
+
+git branch -M main
+git push -u origin main
+
+Now the whole project is on GitHub.
+
+Part 3 — How Teammates Run the Project
+
+Your teammates should follow this.
+
+Step 1 — Clone Repo
+git clone https://github.com/yourname/medezee.git
+
+Enter project:
+
+cd medezee
+Step 2 — Setup Backend
+
+Enter backend:
+
+cd medezee-backend
+
+Create virtual environment:
+
+python -m venv .venv
+
+Activate:
+
+Windows
+
+.venv\Scripts\activate
+
+Install dependencies:
+
+pip install -r requirements.txt
+
+Run server:
+
+uvicorn main:app --reload
+
+Backend will run at:
+
+http://127.0.0.1:8000
+Step 3 — Setup Frontend
+
+Open new terminal.
+
+Go to frontend:
+
+cd medezee-frontend
+
+Install dependencies:
+
+npm install
+
+Run frontend:
+
+npm run dev
+
+Open:
+
+http://localhost:5173
+One Last Important Thing (Gemini API Key)
+
+Each teammate must add their own Gemini API key.
+
+Inside:
+
+main.py
+
+Replace:
+
+API_KEY = "..."
+
+with their own key.
+
+They can create one at:
+
+https://aistudio.google.com/app/apikey

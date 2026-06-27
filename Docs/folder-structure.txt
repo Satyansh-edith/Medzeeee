@@ -1,0 +1,21 @@
+src
+ ├── components
+ │     Navbar.jsx
+ │     MedicineCard.jsx
+ │     DoctorCard.jsx
+ │     ChatMessage.jsx
+ │
+ ├── pages
+ │     Home.jsx
+ │     MedicineSearch.jsx
+ │     SymptomChecker.jsx
+ │     NearbyDoctors.jsx
+ │     Chatbot.jsx
+ │
+ ├── services
+ │     api.js
+ │     medicineAPI.js
+ │     doctorAPI.js
+ │
+ ├── App.jsx
+ └── main.jsx

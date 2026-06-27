@@ -1,0 +1,105 @@
+🧩 Frontend Pages You Must Build
+1️⃣ Landing Page
+
+Sections:
+
+Hero
+Features
+Medicine search
+Symptom checker
+AI assistant
+2️⃣ Login Page
+
+Inputs
+
+username
+password
+
+API call
+
+POST /token
+3️⃣ Signup Page
+
+Inputs
+
+username
+password
+
+API call
+
+POST /create/user
+4️⃣ Generic Medicine Page
+
+UI
+
+Search medicine
+
+Example
+
+Crocin
+
+Call API
+
+GET /genericMedicines/crocin
+
+Display
+
+Generic medicine: Paracetamol
+5️⃣ Symptom → Doctor Page
+
+Inputs
+
+City
+Symptoms
+
+Example
+
+City: Patna
+Symptoms: fever, cough
+
+API
+
+GET /chat/patna&fever,cough
+
+Output
+
+Consult General Physician
+6️⃣ Hazard Detection Page
+
+Input
+
+City
+
+API
+
+GET /hazard/delhi
+
+Output
+
+Air hazard: ...
+Water hazard: ...
+7️⃣ AI Chat Page
+
+Currently the backend combines chatbot and doctor recommendation.
+
+You can reuse /chat.
+
+🏗 Recommended React Architecture
+src
+ ├── pages
+ │     Home.jsx
+ │     Login.jsx
+ │     Signup.jsx
+ │     Medicine.jsx
+ │     SymptomChecker.jsx
+ │     Hazard.jsx
+ │
+ ├── components
+ │     Navbar.jsx
+ │     MedicineCard.jsx
+ │     ChatBox.jsx
+ │
+ ├── services
+ │     api.js
+ │
+ └── App.jsx

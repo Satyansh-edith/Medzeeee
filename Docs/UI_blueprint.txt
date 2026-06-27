@@ -1,0 +1,213 @@
+Complete React UI Blueprint
+
+Your platform has 4 core features, so the UI should revolve around them.
+
+App Structure
+Home
+ ├── Medicine Finder
+ ├── Symptom → Doctor Recommendation
+ ├── Hazard Detection
+ ├── AI Health Chatbot
+ └── User Profile
+Main Pages of the App
+Page	Purpose
+Home	Landing + feature navigation
+Login	User authentication
+Signup	Create account
+Medicine Finder	Brand → Generic medicine
+Symptom Checker	AI doctor recommendation
+Hazard Checker	Environmental health hazards
+AI Chatbot	Health Q&A
+Profile	User info
+
+So the frontend will have 8 pages.
+
+Page 1 — Home Page
+
+Layout
+
+------------------------------------------------
+Navbar
+------------------------------------------------
+
+Hero Section
+"Find Better Healthcare Decisions"
+
+[ Search Medicine ]
+[ Check Symptoms ]
+[ Find Hazards ]
+[ AI Chat ]
+
+------------------------------------------------
+Feature Cards
+------------------------------------------------
+
+Generic Medicine Finder
+Symptom Doctor AI
+Health Hazard Detection
+AI Health Chatbot
+
+Purpose:
+
+Landing page
+
+Navigation hub
+
+Page 2 — Login
+-------------------------
+        Login
+-------------------------
+
+Username [________]
+
+Password [________]
+
+[ Login ]
+
+Don't have account?
+[ Signup ]
+
+API used
+
+POST /token
+Page 3 — Signup
+-------------------------
+       Sign Up
+-------------------------
+
+Username [_______]
+
+Password [_______]
+
+[ Create Account ]
+
+API
+
+POST /create/user
+Page 4 — Generic Medicine Finder
+--------------------------------
+Search Medicine
+--------------------------------
+
+Medicine name [ Crocin ]
+
+[ Search ]
+
+--------------------------------
+Results
+--------------------------------
+
+Brand: Crocin
+Generic: Paracetamol
+
+API
+
+GET /genericMedicines/{med}
+Page 5 — Symptom → Doctor Recommendation
+--------------------------------
+Symptom Checker
+--------------------------------
+
+City [ Delhi ]
+
+Symptoms
+[ fever, cough, headache ]
+
+[ Analyze ]
+
+--------------------------------
+Result
+--------------------------------
+
+Recommended Doctor:
+General Physician
+
+API
+
+GET /chat/{city}&{symptoms}
+Page 6 — Hazard Detection
+--------------------------------
+Health Hazard Detection
+--------------------------------
+
+City [ Delhi ]
+
+[ Check Hazard ]
+
+--------------------------------
+Result
+--------------------------------
+
+Air Hazard:
+Pollution level high
+
+Water Hazard:
+Possible contamination
+
+API
+
+GET /hazard/{city}
+Page 7 — AI Chatbot
+--------------------------------
+Health AI Assistant
+--------------------------------
+
+User: I have stomach pain
+
+AI: You may consult a gastroenterologist.
+
+--------------------------------
+
+Message [________]
+
+[ Send ]
+
+Uses same backend endpoint:
+
+/chat
+Page 8 — User Profile
+--------------------------------
+User Profile
+--------------------------------
+
+Username: divyanshu
+
+[ Logout ]
+
+API
+
+GET /userInfo/{token}
+Navigation Structure
+Navbar
+ ├ Home
+ ├ Medicine Finder
+ ├ Symptom Checker
+ ├ Hazard Detection
+ ├ AI Chat
+ └ Profile
+React Component Structure
+
+We will build it like this:
+
+src
+
+components
+   Navbar.jsx
+   MedicineResult.jsx
+   ChatBox.jsx
+
+pages
+   Home.jsx
+   Login.jsx
+   Signup.jsx
+   Medicine.jsx
+   Symptoms.jsx
+   Hazard.jsx
+   Chatbot.jsx
+   Profile.jsx
+
+services
+   api.js
+
+App.jsx
+main.jsx
